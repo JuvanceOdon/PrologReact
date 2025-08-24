@@ -16,12 +16,10 @@ Ce projet est une application web qui combine un backend Prolog et un frontend R
 
 ## Fonctionnalités
 
-- **Sélection des crimes** : Menu déroulant avec les types de crimes (Assassinat, Vol, Escroquerie) commençant par une majuscule.
+- **Sélection des crimes** : Menu déroulant avec les types de crimes (Assassinat, Vol, Escroquerie).
 - **Résultats d'enquête** :
-  - Affiche chaque suspect avec leur nom en majuscule (par exemple, John, Mary).
-  - Utilise des icônes spécifiques au genre : 👨 pour les hommes (John, Bruno), 👩 pour les femmes (Mary, Alice, Sophie).
+  - Affiche chaque suspect avec leur nom (par exemple, John, Mary).
   - Montre le verdict (Coupable ou Innocent) et les preuves associées sous forme de liste.
-- **Gestion des erreurs** : Affiche des messages d'erreur si le serveur backend est inaccessible ou si aucun crime n'est sélectionné.
 - **Responsive** : Interface adaptée aux écrans mobiles et desktops.
 
 ## Prérequis
@@ -53,7 +51,7 @@ PrologReact/
 │   ├── vite.config.js       # Configuration Vite avec proxy
 │   ├── package.json         # Dépendances npm
 │   └── public/              # Fichiers statiques
-└── README.md                # Ce fichier
+└── README.markdown               # Ce fichier
 ```
 
 ## Installation
@@ -65,10 +63,6 @@ PrologReact/
 
 2. **Configurer le backend** :
    - Placez `enquete.pl` et `serveur.pl` dans le dossier `backend/`.
-   - (Optionnel) Ajoutez un fait pour `eyewitness_identification/2` dans `enquete.pl` pour des résultats complets pour `Assassinat` :
-     ```prolog
-     eyewitness_identification('Mary', 'Assassinat').
-     ```
 
 ### 2. Frontend (React)
 1. **Installer Node.js** :
@@ -76,9 +70,9 @@ PrologReact/
    - Vérifiez l'installation avec : `node --version` et `npm --version`.
 
 2. **Configurer le frontend** :
-   - Naviguez vers le dossier `enquete-frontend/` :
+   - Naviguez vers le dossier `frontend/` :
      ```bash
-     cd enquete-frontend
+     cd frontend
      ```
    - Installez les dépendances :
      ```bash
@@ -104,9 +98,9 @@ PrologReact/
      - Testez `http://localhost:8010/decision?crime=Vol` pour voir les résultats des suspects.
 
 2. **Lancer le frontend** :
-   - Naviguez vers le dossier `enquete-frontend/` :
+   - Naviguez vers le dossier `frontend/` :
      ```bash
-     cd enquete-frontend
+     cd frontend
      ```
    - Lancez le serveur de développement :
      ```bash
@@ -122,38 +116,8 @@ PrologReact/
 
 2. **Page des résultats (`/results?crime=<crime>`)** :
    - Affiche la liste des suspects (par exemple, 👨 John, 👩 Mary) avec leur verdict et les preuves.
-   - Les noms des suspects et des crimes commencent par une majuscule.
-   - Les icônes reflètent le genre : 👨 pour les hommes, 👩 pour les femmes.
    - Cliquez sur "Nouvelle Enquête" pour revenir à la page d'accueil.
 
-## Dépannage
-
-- **Problèmes CORS** :
-  - Si des erreurs CORS apparaissent dans la console du navigateur (par exemple, `Access to XMLHttpRequest... blocked by CORS policy`), vérifiez que `serveur.pl` inclut `:- cors_enable.` et que le serveur Prolog est redémarré.
-  - Testez les endpoints directement (`http://localhost:8010/crimes` ou `http://localhost:8010/decision?crime=Vol`) avec Postman ou un navigateur.
-
-- **Menu déroulant vide** :
-  - Vérifiez que le serveur Prolog est en cours d'exécution et que `http://localhost:8010/crimes` renvoie les crimes.
-  - Consultez la console du navigateur (F12 → Console) pour voir les logs `Crimes received`.
-
-- **Résultats vides** :
-  - Assurez-vous que le crime est correctement passé dans l'URL (par exemple, `/results?crime=Vol`).
-  - Vérifiez les logs dans `Results.jsx` (`Results received`) pour confirmer que les données sont reçues.
-  - Pour `Assassinat`, ajoutez le fait `eyewitness_identification('Mary', 'Assassinat').` dans `enquete.pl`.
-
-- **Icônes de genre incorrectes** :
-  - Vérifiez que `enquete.pl` inclut les faits `gender/2` pour chaque suspect.
-  - Assurez-vous que `serveur.pl` inclut `gender: Gender` dans la réponse JSON de `/decision`.
-
-- **Noms sans majuscule** :
-  - Confirmez que `enquete.pl` utilise des noms capitalisés (par exemple, `'John'`, `'Assassinat'`).
-  - Redémarrez le serveur Prolog après toute modification.
-
-- **Erreurs React Router** :
-  - Les avertissements sur `v7_startTransition` et `v7_relativeSplatPath` sont supprimés via `future` dans `main.jsx`. Si des erreurs persistent, mettez à jour `react-router-dom` :
-    ```bash
-    npm install react-router-dom@latest
-    ```
 
 ## Dépendances
 
@@ -190,14 +154,3 @@ Fichier `package.json` typique :
   }
 }
 ```
-
-## Améliorations Futures
-
-- Ajouter un formulaire pour saisir dynamiquement des faits (par exemple, `eyewitness_identification`) via le frontend.
-- Améliorer le style des icônes avec des images SVG ou des bibliothèques comme FontAwesome.
-- Ajouter des filtres pour trier les suspects (par exemple, afficher uniquement les coupables).
-- Supporter plusieurs langues pour l'interface utilisateur.
-
-## Crédits
-
-Développé avec SWI-Prolog pour le backend logique et React/Vite pour le frontend interactif. Les icônes de genre utilisent des emojis standards (👨, 👩).
